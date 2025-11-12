@@ -9,6 +9,7 @@ user_input = input(">Ask me for a dad joke! What topic do you want me to base it
 response = get(f"https://icanhazdadjoke.com/search?term={user_input}", headers={"Accept": "application/json"})
 data = response.json()
 if data["total_jokes"]:
+    print(colored(f"I found {data['total_jokes']} jokes about {user_input}. Here's one:", "green"))
     import random
     jokes = data.get("results")
     joke = random.choice(jokes)
